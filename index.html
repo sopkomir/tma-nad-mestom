@@ -30,25 +30,25 @@ body{background:var(--bg0);color:var(--ink);font-family:var(--fb);font-size:16px
 body.svetluska{font-size:17px}
 /* --- pozadie: polárna žiara, hviezdy, zrno --- */
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#151a4a 0%,#0a0c26 45%,#04050f 100%)}
-.sky i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 26s ease-in-out infinite alternate}
-.sky i:nth-child(1){width:620px;height:620px;left:-160px;top:-120px;background:var(--a2)}
-.sky i:nth-child(2){width:520px;height:520px;right:-140px;top:18%;background:var(--a1);animation-duration:32s;opacity:.30}
-.sky i:nth-child(3){width:560px;height:560px;left:30%;bottom:-300px;background:var(--a3);animation-duration:38s;opacity:.26}
+.sky i{position:absolute;border-radius:50%;opacity:.55}
+.sky i:nth-child(1){width:620px;height:620px;left:-160px;top:-120px;background:radial-gradient(circle,var(--a2) 0%,transparent 68%)}
+.sky i:nth-child(2){width:520px;height:520px;right:-140px;top:18%;background:radial-gradient(circle,var(--a1) 0%,transparent 68%);animation-duration:32s;opacity:.30}
+.sky i:nth-child(3){width:560px;height:560px;left:30%;bottom:-300px;background:radial-gradient(circle,var(--a3) 0%,transparent 68%);animation-duration:38s;opacity:.26}
 @keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
 .sky:after{content:"";position:absolute;inset:0;background-image:
  radial-gradient(1.2px 1.2px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 72% 12%,#fff8,transparent),radial-gradient(1.4px 1.4px at 40% 64%,#fff6,transparent),
  radial-gradient(1px 1px at 88% 52%,#fff7,transparent),radial-gradient(1.2px 1.2px at 22% 82%,#fff5,transparent),radial-gradient(1px 1px at 58% 34%,#fff8,transparent),
  radial-gradient(1px 1px at 94% 86%,#fff6,transparent),radial-gradient(1.3px 1.3px at 6% 46%,#fff7,transparent);background-size:520px 520px}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 /* --- sklo --- */
-.glass{position:relative;border-radius:var(--r);background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 45%,rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+.glass{position:relative;border-radius:var(--r);background:linear-gradient(155deg,rgba(52,58,130,.50),rgba(16,18,52,.78) 45%,rgba(24,26,70,.74));
   box-shadow:0 30px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.03)}
 .glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
   background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 35%,color-mix(in srgb,var(--a1) 35%,transparent) 70%,rgba(255,255,255,.18));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .pad{padding:22px}
 /* --- hlavička --- */
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(6,8,24,.82),rgba(6,8,24,.55));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.07)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:rgba(6,8,24,.93);border-bottom:1px solid rgba(255,255,255,.07)}
 .logo{display:flex;align-items:center;gap:11px;cursor:pointer;flex:1;min-width:0}
 .logo svg{width:38px;height:38px;flex:none;filter:drop-shadow(0 0 10px rgba(251,191,36,.55))}
 .logo b{font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px
 main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 16px 90px}
 /* --- typografia --- */
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--a1)}
-.eyebrow.pill{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.eyebrow.pill{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1)}
 h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(34px,6.4vw,76px);line-height:1.02;margin:.3em 0 .3em;font-weight:800}
@@ -77,7 +77,7 @@ p{margin:.45em 0}
 .hero .txt{position:absolute;left:max(24px,calc((100% - 1180px)/2 + 16px));bottom:56px;max-width:600px;padding-right:20px}
 .hero .lead{font-size:clamp(16px,1.6vw,18.5px);color:#d4dbf5;max-width:540px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.float{position:absolute;animation:float 7s ease-in-out infinite}
+.float{position:absolute;animation:float 7s ease-in-out infinite;will-change:transform}
 @keyframes float{50%{transform:translateY(-12px)}}
 .f-badge{right:max(20px,calc((100% - 1180px)/2 + 10px));top:96px;transform:rotate(8deg);padding:16px 22px;text-align:center;border-radius:22px;animation-name:floatr}
 @keyframes floatr{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(6deg) translateY(-12px)}}
@@ -147,7 +147,7 @@ body.majster .btn,body.ucen .btn{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)
 .stop:not(.locked):hover{transform:translateY(-4px)}
 .stop.locked{cursor:default}
 .stop.locked .ill svg{filter:saturate(.8) brightness(.82)}
-.badge{position:absolute;top:10px;right:10px;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:6px 11px;border-radius:99px;background:rgba(8,10,30,.6);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);display:flex;align-items:center;gap:6px}
+.badge{position:absolute;top:10px;right:10px;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:6px 11px;border-radius:99px;background:rgba(8,10,30,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);display:flex;align-items:center;gap:6px}
 .badge.go{background:linear-gradient(120deg,var(--a1),var(--a2));color:#fff;box-shadow:0 0 20px color-mix(in srgb,var(--a1) 60%,transparent)}
 .badge.ok{background:rgba(52,211,153,.2);color:#a7f3d0;box-shadow:inset 0 0 0 1px rgba(52,211,153,.6),0 0 18px rgba(52,211,153,.35)}
 .sketch{margin-top:18px;padding:14px 18px;font-size:14.5px;border-radius:18px;background:linear-gradient(120deg,rgba(251,191,36,.12),rgba(244,114,182,.08));box-shadow:inset 0 0 0 1px rgba(251,191,36,.35)}
@@ -381,6 +381,35 @@ input[type=range]{width:100%;height:36px;accent-color:var(--a1);cursor:pointer}
 
 .ql{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700}
 
+/* --- výkon: animovaná vrstva nad statickou žiarou --- */
+.aw{position:relative;width:100%}
+.aw>svg{display:block}
+.aw>svg.alayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+.holo .aw>svg.alayer{max-height:none}
+.spinlayer{animation:spinE 7s ease-in-out infinite alternate;transform-origin:50% 81.6%}
+@keyframes spinE{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+.stop .ill .aw{height:100%}.stop .ill .aw>svg{width:100%;height:100%}
+.stop:hover .ill .aw{transform:scale(1.05);transition:transform .6s}
+.hero .scene .cityimg{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.hero .snowc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hflash{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;animation:flashsky 5.5s infinite;background:radial-gradient(45% 55% at 86% 30%,rgba(237,233,254,.85),rgba(199,210,254,.22) 50%,transparent 80%)}
+body.lite .alayer,body.lite .hflash,body.lite .snowc{display:none}
+body.lite .float,body.lite .spinlayer,body.lite .intro *{animation:none!important}
+.fsbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding:12px 16px;border-radius:16px;background:linear-gradient(100deg,rgba(251,191,36,.18),rgba(244,114,182,.12));box-shadow:inset 0 0 0 1px rgba(251,191,36,.5)}
+/* --- výsledkový list --- */
+.stud{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.stud{grid-template-columns:2fr 1fr}}
+.stud input{font:inherit;font-weight:700;min-height:50px;padding:8px 14px;border-radius:14px;border:0;background:rgba(0,0,0,.35);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);width:100%}
+.stud input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--a1)}
+.rlist{margin-top:16px;padding:26px 24px;border-radius:22px;background:#fffdf5;color:#1b1640;box-shadow:0 30px 70px -25px rgba(0,0,0,.9)}
+.rlist h2{color:#1b1640;font-size:26px;margin:0}
+.rlist .who{font-family:var(--fd);font-weight:800;font-size:24px;margin:10px 0 2px;color:#6d28d9}
+.rlist table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.rlist th,.rlist td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5dfcc}
+.rlist th{font-family:var(--fm);font-size:11px;letter-spacing:.12em;color:#8a6a1a}
+.rlist .meta{font-family:var(--fm);font-size:12px;color:#6b5434;margin-top:12px}
+@media print{body *{visibility:hidden}.rlist,.rlist *{visibility:visible}.rlist{position:absolute;left:0;top:0;right:0;box-shadow:none}}
+
 </style>
 </head>
 <body class="ucen">
@@ -405,6 +434,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--a1);cursor:pointer}
     <svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lgb" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></radialGradient></defs><circle cx="20" cy="16" r="12" fill="url(#lgb)"/><circle cx="20" cy="16" r="12" fill="url(#hl)"/><path d="M15.5 27h9v3.5a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z" fill="#c7d2fe"/><path d="M15.5 29.5h9" stroke="#6b7bb8"/><path d="M18 9l-3.5 8h4l-1.5 6 6-9h-4l2-5z" fill="#3b1d00" opacity=".85"/></svg>
     <b>TMA NAD <span>MESTOM</span></b>
   </div>
+  <button class="icb" id="bFs" aria-label="Celá obrazovka" title="Celá obrazovka"></button>
   <button class="icb" id="bGl" aria-label="Slovník pojmov" title="Slovník pojmov"></button>
   <button class="icb" id="bSnd" aria-label="Zvuk" title="Zvuk"></button>
 </header>
@@ -434,7 +464,7 @@ const ICON={
 /* ===== úložisko ===== */
 const KEY='tma-nad-mestom-v1';
 const SCHEMA=2;const LVS=['svetluska','ucen','majster'];
-function freshS(){return{v:SCHEMA,level:'ucen',done:{svetluska:{},ucen:{},majster:{}},t:{},pred:{},last:null,snd:true}}
+function freshS(){return{v:SCHEMA,level:'ucen',done:{svetluska:{},ucen:{},majster:{}},t:{},pred:{},last:null,snd:true,lite:null,student:{meno:'',trieda:''},score:{},exam:{}}}
 let S=freshS();
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){
  if(!x.v){/* migrácia z v1: dokončené zastávky boli spoločné – priradíme ich úrovni, ktorá bola zvolená */const lv=LVS.includes(x.level)?x.level:'ucen';const d=freshS().done;if(x.done&&typeof x.done==='object')Object.keys(x.done).forEach(k=>{if(/^[1-6]$/.test(k))d[lv][k]=true});x.done=d;x.v=SCHEMA}
@@ -442,6 +472,10 @@ try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'){
  if(x.done&&typeof x.done==='object')LVS.forEach(l=>{const o=x.done[l];if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/^[1-6]$/.test(k))S.done[l][k]=true})});
  if(x.t&&typeof x.t==='object')Object.keys(x.t).forEach(k=>{if(/^[1-6]:(svetluska|ucen|majster)$/.test(k)&&x.t[k]&&typeof x.t[k]==='object')S.t[k]=x.t[k]});
  if(x.pred&&typeof x.pred==='object')Object.keys(x.pred).forEach(k=>{if(Number.isInteger(x.pred[k]))S.pred[k]=x.pred[k]});
+ if(typeof x.lite==='boolean')S.lite=x.lite;if(typeof x.dev==='string'&&/^[0-9A-Z]{4}$/.test(x.dev))S.dev=x.dev;
+ if(x.student&&typeof x.student==='object'){S.student={meno:String(x.student.meno||'').slice(0,60),trieda:String(x.student.trieda||'').slice(0,20)}}
+ if(x.score&&typeof x.score==='object')Object.keys(x.score).forEach(k=>{if(/^[1-6]:(svetluska|ucen|majster)$/.test(k)&&Number.isInteger(x.score[k]))S.score[k]=x.score[k]});
+ if(x.exam&&typeof x.exam==='object')LVS.forEach(l=>{const e=x.exam[l];if(e&&typeof e==='object'&&Number.isInteger(e.tot))S.exam[l]=e});
  if(x.last&&typeof x.last==='object'&&/^[1-6]$/.test(String(x.last.no))&&typeof x.last.id==='string')S.last=x.last}}catch(e){}
 const DONE=()=>S.done[S.level];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -508,7 +542,7 @@ const LV={
  majster:{n:'Majstri',who:'Ing. Tomáš Vrba · dispečer siete',g:'9. ROČNÍK A SŠ',d:'Diagnostika voltmetrom, zmiešané obvody, výpočty.'}
 };
 function ava(l,size){return `<div class="ava"${size?` style="width:${size}px;height:${size}px"`:''}><div>${AV[l]}</div></div>`}
-function setLevel(l){S.level=l;save();document.body.className=l}
+function setLevel(l){S.level=l;save();document.body.className=l+(S.lite?' lite':'')}
 /* ===== ilustrácie dlaždíc (16:9) ===== */
 function tileBg(c1,c2){return `<rect width="320" height="180" fill="#060820"/><circle cx="240" cy="40" r="120" fill="${c1}" opacity=".35" filter="url(#blur40)"/><circle cx="60" cy="170" r="110" fill="${c2}" opacity=".3" filter="url(#blur40)"/>`}
 const TILE={
@@ -1551,6 +1585,7 @@ function home(){
  const dn=Object.keys(DONE()).length;const firstOpen=STOPS.find(s=>!DONE()[s.no])||STOPS[0];
  const hero=el('section',{class:'hero'},el('div',{class:'scene',html:citySVG()}),el('div',{class:'scrim'}),
   el('div',{class:'txt'},
+   inFrame&&!document.fullscreenElement?el('div',{style:'margin-bottom:14px'},el('button',{class:'btn',onclick:goFull},'⛶ Otvoriť na celú obrazovku')):null,
    el('span',{class:'eyebrow pill',html:'<span class="dot"></span>Fyzika · Elektrické javy · ŠVP 2023'}),
    el('h1',{html:'<span class="grad">Kto </span><span class="grad2">rozsvieti</span><br><span class="grad">mesto?</span>'}),
    el('p',{class:'lead',html:dn===6?'<b>Mesto svieti!</b> Vianoce sú zachránené. Teraz ťa čaká majstrovská skúška a osvedčenie.':'22. december. Blesk udrel do rozvodne a celé mesto zhaslo. Do Štedrého dňa ostávajú dva dni. Ty a mestská elektrikárka vrátite svetlo štvrť po štvrti. Na každej zastávke ťa čaká aj <b>okienko do histórie</b>.'}),
@@ -1569,9 +1604,11 @@ function home(){
    el('div',{class:'bd'},el('div',{class:'no'},'ZASTÁVKA 0'+st.no),el('b',{},st.name),el('div',{class:'tp'},st.topic),el('div',{class:'hist',html:ICON.clock+'<span>Okienko: '+st.hist+'</span>'})))}));
  const exam=el('div',{class:'glass examcta'},el('div',{class:'seal',html:sealSVG()}),el('div',{style:'flex:1;min-width:220px'},el('h3',{style:'margin:0'},el('span',{class:'grad'},'Majstrovská skúška')),
   el('p',{class:'mut',style:'margin:.3em 0 0'},`12 otázok zo všetkých zastávok, 15 minút, každá otázka len na jeden pokus. Výsledky uvidíš podľa zastávok a dostaneš osvedčenie na vytlačenie.${dn<6?' Odporúčame ju až po všetkých zastávkach.':''}`)),
-  el('button',{class:dn===6?'btn':'btn ghost',onclick:examStart},'Spustiť skúšku'));
+  el('div',{class:'row'},el('button',{class:dn===6?'btn':'btn ghost',onclick:examStart},'Spustiť skúšku'),el('button',{class:'btn ghost',onclick:resultsSheet},'Môj výsledkový list 📄')));
  const teach=el('div',{class:'teach'},
+  el('p',{class:'mut',style:'margin:0 0 4px',html:'<b>Zber výsledkov:</b> žiak napíše meno a triedu (pred skúškou alebo v časti Môj výsledkový list). Výsledkový list ukazuje postup v každej zastávke, výsledky kvízov a skúšky s dátumom a kontrolným kódom. Žiak ho uloží ako obrázok (PNG) alebo urobí snímku obrazovky a pošle ju napr. cez EduPage. <b>Tip:</b> ak appka na slabšom počítači seká, zapnite v časti 01 úsporný režim. Najlepšie funguje na celej obrazovke (tlačidlo ⛶ v hlavičke).'}),
   el('p',{class:'mut',style:'margin:0 0 4px'},'Appka pokrýva obsahový štandard podkomponentu Elektrické javy (komponent Interakcie, 3. cyklus, ŠVP 2023). Ku každej zastávke je jednoduchý pokus do triedy. Pracujte len s batériami, nikdy nie so zásuvkou 230 V. Batériu nikdy priamo neskratujte, pri vyšších prúdoch používajte ochranný rezistor alebo zdroj s obmedzením prúdu.'),
+  verifyBox(),
   ...STOPS.map(st=>el('details',{},el('summary',{},`0${st.no} · ${st.name}`),el('p',{html:'<b>ŠVP:</b> '+TEACH[st.no].svp}),el('p',{html:'<b>Pokus do triedy:</b> '+TEACH[st.no].lab}),el('p',{html:'<b>Okienko do histórie:</b> '+st.hist}))));
  a.append(hero,
   el('section',{class:'sec',id:'lv'},el('div',{class:'sech'},el('span',{class:'n'},'01'),el('div',{},el('h2',{},'Vyber si úroveň'),el('p',{},'Úroveň môžeš kedykoľvek zmeniť. Postup sa ukladá pre každú zvlášť.'))),lv,resetRow()),
@@ -1580,7 +1617,7 @@ function home(){
   el('section',{class:'sec'},el('div',{class:'sech'},el('span',{class:'n'},'04'),el('div',{},el('h2',{},'Pre učiteľov'),el('p',{},'Prepojenie na ŠVP a pokusy do triedy.'))),teach));
 }
 function resetRow(){let armed=false;const b=el('button',{class:'btn ghost sm'},'Vymazať postup tejto úrovne');b.onclick=()=>{if(!armed){armed=true;b.textContent='Naozaj vymazať? Ťukni ešte raz';setTimeout(()=>{armed=false;b.textContent='Vymazať postup tejto úrovne'},4000);return}
- const L=S.level;S.done[L]={};Object.keys(S.t).forEach(k=>{if(k.endsWith(':'+L))delete S.t[k]});Object.keys(S.pred).forEach(k=>{if(k.endsWith(':'+L))delete S.pred[k]});if(S.last&&S.last.L===L)S.last=null;save();home()};return el('div',{class:'row',style:'margin-top:12px'},b)}
+ const L=S.level;S.done[L]={};Object.keys(S.t).forEach(k=>{if(k.endsWith(':'+L))delete S.t[k]});Object.keys(S.pred).forEach(k=>{if(k.endsWith(':'+L))delete S.pred[k]});if(S.last&&S.last.L===L)S.last=null;save();home()};const lt=el('button',{class:'btn ghost sm'},S.lite?'Úsporný režim: zapnutý ✓':'Úsporný režim (pre slabšie počítače)');lt.onclick=()=>{setLite(!S.lite);lt.textContent=S.lite?'Úsporný režim: zapnutý ✓':'Úsporný režim (pre slabšie počítače)'};return el('div',{class:'row',style:'margin-top:12px'},lt,b)}
 function sealSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
  ${Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2;return `<path d="M50 50 L${50+Math.cos(a-.12)*48} ${50+Math.sin(a-.12)*48} L${50+Math.cos(a+.12)*48} ${50+Math.sin(a+.12)*48}z" fill="url(#sg)"/>`}).join('')}
  <circle cx="50" cy="50" r="36" fill="url(#sg)" stroke="#fff7c2" stroke-width="2"/><circle cx="50" cy="50" r="28" fill="none" stroke="#92400e" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M53 28 L40 54 H50 L46 72 L62 44 H52z" fill="#7c2d12"/></svg>`}
@@ -1636,7 +1673,7 @@ function quiz(box,L,st,tdone){
  const qs=pickQ(st.quiz,L,3);let i=0,score=0;
  box.append(el('h3',{},'Záverečný kvíz'),el('p',{class:'mut'},'Tri otázky. Zodpovedz ich a štvrť sa rozsvieti.'));
  const area=el('div');box.append(area);
- const nextQ=()=>{area.innerHTML='';if(i>=qs.length){tdone.kviz=true;DONE()[st.no]=true;save();stamp(st,score);return}
+ const nextQ=()=>{area.innerHTML='';if(i>=qs.length){tdone.kviz=true;DONE()[st.no]=true;const sk=st.no+':'+L;S.score[sk]=Math.max(S.score[sk]??0,score);save();stamp(st,score);return}
   const q=qs[i];area.append(el('div',{class:'eyebrow',style:'margin-top:12px'},`Otázka ${i+1} / ${qs.length}`));
   mc(area,{q:'<b>'+q.q+'</b>',opts:q.opts,why:q.why,onOk:e=>{if(!e)score++;area.append(el('button',{class:'btn',style:'margin-top:14px',onclick:()=>{i++;nextQ()}},i+1<qs.length?'Ďalšia otázka →':'Rozsvietiť štvrť ✨'))}})};
  nextQ();
@@ -1657,10 +1694,11 @@ let EX=null;
 function examStart(){
  const L=S.level,a=$('#app');a.innerHTML='';window.scrollTo(0,0);if(EX&&EX.iv)clearInterval(EX.iv);
  const qs=[];STOPS.forEach(st=>{pickQ(st.quiz,L,2).forEach(q=>qs.push({st:st.no,q}))});
- EX={qs:shuffle(qs),i:0,res:{},left:15*60,iv:null};
+ EX={qs:shuffle(qs),i:0,res:{},left:15*60,iv:null,id:makeCertId(L,new Date())};
  a.append(el('div',{class:'chead'},el('button',{class:'icb',html:ICON.back,'aria-label':'Späť',onclick:()=>{clearInterval(EX.iv);home()}}),el('div',{style:'flex:1'},el('div',{class:'eyebrow'},'Majstrovská skúška · '+LV[L].n),el('h2',{style:'margin-top:4px'},el('span',{class:'grad'},'Skúška elektrikára')))));
  const box=el('div',{class:'glass task'});a.append(box);
- box.append(el('p',{},'12 otázok, 15 minút. Každú otázku zodpovedáš len raz – bez nápovedy. Na konci uvidíš výsledky podľa zastávok.'),el('div',{class:'row'},el('button',{class:'btn',onclick:()=>{box.innerHTML='';run(box)}},'Začať skúšku ⏱')));
+ box.append(el('p',{},'12 otázok, 15 minút. Každú otázku zodpovedáš len raz – bez nápovedy. Na konci uvidíš výsledky podľa zastávok.'),el('p',{class:'mut',style:'margin-top:10px'},'Najprv napíš svoje meno a priezvisko a triedu – objavia sa na výsledku a osvedčení.'));
+ const go=el('button',{class:'btn',onclick:()=>{if(!S.student.meno){mi.focus();return}box.innerHTML='';run(box)}},'Začať skúšku ⏱');const mi=studentForm(box,()=>{go.disabled=!S.student.meno});go.disabled=!S.student.meno;box.append(el('div',{class:'row',style:'margin-top:14px'},go));
  function run(box){const head=el('div',{class:'examhead'}),tm=el('div',{class:'timer'}),cnt=el('div',{class:'eyebrow'});head.append(cnt,el('div',{style:'flex:1'}),tm);const area=el('div');box.append(head,area);
   const tick=()=>{tm.textContent=`${Math.floor(EX.left/60)}:${String(EX.left%60).padStart(2,'0')}`;tm.classList.toggle('low',EX.left<60);if(EX.left<=0){clearInterval(EX.iv);results()}EX.left--};tick();EX.iv=setInterval(tick,1000);
   const show=()=>{area.innerHTML='';if(EX.i>=EX.qs.length){clearInterval(EX.iv);results();return}const {st,q}=EX.qs[EX.i];cnt.textContent=`Otázka ${EX.i+1} / ${EX.qs.length} · zastávka 0${st}`;
@@ -1670,20 +1708,142 @@ function examStart(){
  function results(){const box2=$('.task');box2.innerHTML='';const tot=Object.values(EX.res).reduce((s,r)=>s+r[0],0),n=EX.qs.length,pct=Math.round(tot/n*100);
   box2.append(el('h3',{},`Výsledok: ${tot} z ${n} (${pct} %)`),el('p',{class:'mut'},pct>=75?'Výborne, si pripravený elektrikár!':pct>=50?'Dobrá práca. Pozri sa, ktoré zastávky si zopakovať.':'Zopakuj si zastávky s nižším výsledkom a skús to znova.'));
   const rs=el('div',{class:'res'});STOPS.forEach(st=>{const r=EX.res[st.no]||[0,2];rs.append(el('div',{class:'r'},el('b',{},`0${st.no} ${st.name}`),el('div',{class:'bar2'},el('i',{style:`width:${r[0]/Math.max(1,r[1])*100}%`})),el('span',{style:'font-family:var(--fm);font-weight:700'},`${r[0]}/${r[1]||2}`)))});box2.append(rs);
-  const nm=el('input',{class:'num',style:'width:260px;font-family:var(--fb)',placeholder:'Tvoje meno','aria-label':'Meno na osvedčenie'});
-  box2.append(el('p',{class:'note'},pct>=75?`Dosiahol si aspoň 75 % – získavaš osvedčenie ${CERT[S.level]} (úroveň ${LV[S.level].n}).`:`Na osvedčenie ${CERT[S.level]} treba aspoň 75 %.`+' Teraz môžeš získať potvrdenie o absolvovaní skúšky s tvojím výsledkom, alebo si zopakuj zastávky a skús to znova.'),el('div',{class:'row',style:'margin-top:12px'},nm,el('button',{class:'btn',onclick:()=>cert(nm.value.trim()||'Elektrikár/ka',tot,n,pct>=75)},pct>=75?'Vystaviť osvedčenie 🏅':'Vystaviť potvrdenie'),el('button',{class:'btn ghost',onclick:examStart},'Skúsiť znova')));
+  const nm={value:S.student.meno};S.exam[S.level]={tot,n,pct,id:EX.id,dev:deviceInfo(),sig:signCert(S.student.meno,tot,n,EX.id),date:(d=>`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`)(new Date())};save();
+  box2.prepend(el('div',{class:'who',style:'font-family:var(--fd);font-weight:800;font-size:22px;margin-bottom:6px'},`${S.student.meno}${S.student.trieda?' · '+S.student.trieda:''}`));
+  box2.append(el('p',{class:'note'},pct>=75?`Dosiahol si aspoň 75 % – získavaš osvedčenie ${CERT[S.level]} (úroveň ${LV[S.level].n}).`:`Na osvedčenie ${CERT[S.level]} treba aspoň 75 %.`+' Teraz môžeš získať potvrdenie o absolvovaní skúšky s tvojím výsledkom, alebo si zopakuj zastávky a skús to znova.'),el('div',{class:'row',style:'margin-top:12px'},el('button',{class:'btn ghost',onclick:resultsSheet},'Výsledkový list 📄'),el('button',{class:'btn',onclick:()=>cert(nm.value.trim()||'Elektrikár/ka',tot,n,pct>=75)},pct>=75?'Vystaviť osvedčenie 🏅':'Vystaviť potvrdenie'),el('button',{class:'btn ghost',onclick:examStart},'Skúsiť znova')));
   if(pct>=50)sparks()}
  function cert(name,tot,n,pass){const old=$('.cert');if(old)old.remove();const d=new Date();
   const c=el('div',{class:'cert'},el('div',{class:'ct'},'TMA NAD MESTOM · OSVEDČENIE'),el('h2',{},pass?CERT[S.level]:'Potvrdenie o absolvovaní'),el('p',{style:'margin:.2em 0'},pass?'Toto osvedčenie získava':'Toto potvrdenie získava'),el('div',{class:'nm'},name),
    el('p',{},pass?`za úspešné zvládnutie majstrovskej skúšky z elektriny a obvodov na úrovni ${LV[S.level].n}: ${tot} z ${n} bodov.`:`za absolvovanie majstrovskej skúšky z elektriny a obvodov na úrovni ${LV[S.level].n}: ${tot} z ${n} bodov.`),
-   pass?el('div',{class:'seal',html:sealSVG()}):null,el('p',{style:'font-family:var(--fm);font-size:12px;color:#8a6a1a;margin-top:10px'},`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} · www.zavretaskola.sk`));
+   pass?el('div',{class:'seal',html:sealSVG()}):null,(()=>{const E=S.exam[S.level]||{};return el('div',{style:'font-family:var(--fm);font-size:12.5px;color:#6b5434;margin-top:12px;line-height:1.7'},el('div',{},`${S.student.trieda?'Trieda '+S.student.trieda+' · ':''}${E.date||''}`),el('div',{html:`Číslo osvedčenia: <b>${E.id||'–'}</b> · Overovací kód: <b>${E.sig||'–'}</b>`}),el('div',{},`Zariadenie: ${E.dev||deviceInfo()} · www.zavretaskola.sk`))})());
   $('.task').append(c,el('div',{class:'row',style:'margin-top:12px'},el('button',{class:'btn',onclick:()=>window.print()},'Vytlačiť 🖨')));c.scrollIntoView({behavior:'smooth'})}
 }
+
+/* ===== ŽIAK A VÝSLEDKOVÝ LIST ===== */
+function studentForm(box,onChange){const m=el('input',{placeholder:'Meno a priezvisko','aria-label':'Meno a priezvisko',value:S.student.meno||'',maxlength:60,autocomplete:'name'}),t=el('input',{placeholder:'Trieda (napr. 8.B)','aria-label':'Trieda',value:S.student.trieda||'',maxlength:20});
+ const up=()=>{S.student={meno:m.value.trim(),trieda:t.value.trim()};save();onChange&&onChange()};m.oninput=up;t.oninput=up;box.append(el('div',{class:'stud'},m,t));return m}
+function code(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(-6)}
+function resultsData(){const L=S.level,now=new Date();const rows=STOPS.map(st=>{const k=st.no+':'+L;const t=S.t[k]||{};const all=['primer',...st.tasks,'zistil','okienko','kviz'];
+  return{no:st.no,name:st.name,done:!!DONE()[st.no],parts:all.filter(i=>t[i]).length,all:all.length,quiz:S.score[k]}});
+ const ex=S.exam[L]||null;const d=`${now.getDate()}. ${now.getMonth()+1}. ${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+ const sig=[S.student.meno,S.student.trieda,L,rows.map(r=>[r.done?1:0,r.parts,r.quiz??'-'].join('')).join('|'),ex?ex.tot+'/'+ex.n+'@'+ex.date:'-',d].join('#');
+ return{L,rows,ex,d,kod:code(sig)}}
+function resultsSheet(){const a=$('#app');a.innerHTML='';window.scrollTo(0,0);
+ a.append(el('div',{class:'chead'},el('button',{class:'icb',html:ICON.back,'aria-label':'Späť',onclick:home}),el('div',{style:'flex:1'},el('div',{class:'eyebrow'},'Výsledky · '+LV[S.level].n),el('h2',{style:'margin-top:4px'},el('span',{class:'grad'},'Môj výsledkový list')))));
+ const box=el('div',{class:'glass task'});a.append(box);
+ box.append(el('p',{},'Napíš svoje meno a triedu. Potom list ulož ako obrázok alebo urob snímku obrazovky a pošli ju učiteľovi (napr. cez EduPage).'));
+ const holder=el('div');studentForm(box,()=>draw());box.append(holder);
+ const btns=el('div',{class:'row',style:'margin-top:14px'},el('button',{class:'btn',onclick:savePNG},'Uložiť ako obrázok 🖼'),el('button',{class:'btn ghost',onclick:()=>window.print()},'Vytlačiť 🖨'));box.append(btns);
+ function draw(){const R=resultsData();holder.innerHTML='';const ex=R.ex;
+  const t=el('table',{},el('tr',{},el('th',{},'ZASTÁVKA'),el('th',{},'POSTUP'),el('th',{},'KVÍZ')),...R.rows.map(r=>el('tr',{},el('td',{},`0${r.no} ${r.name}`),el('td',{},r.done?'✓ hotovo':`${r.parts}/${r.all}`),el('td',{},r.quiz!=null?`${r.quiz}/3`:'–'))));
+  holder.append(el('div',{class:'rlist',id:'rlist'},el('div',{class:'ct',style:'font-family:var(--fm);letter-spacing:.3em;font-size:12px;color:#8a6a1a'},'TMA NAD MESTOM · VÝSLEDKOVÝ LIST'),
+   el('div',{class:'who'},S.student.meno||'— doplň meno —'),el('div',{},`Trieda: ${S.student.trieda||'—'} · Úroveň: ${LV[R.L].n}`),t,
+   el('p',{style:'margin-top:14px;font-size:16px'},ex?`Majstrovská skúška: ${ex.tot} z ${ex.n} (${ex.pct} %) · ${ex.pct>=75?CERT[R.L]:'potvrdenie o absolvovaní'} · ${ex.date}`:'Majstrovská skúška: zatiaľ neabsolvovaná'),
+   ex&&ex.id?el('div',{class:'meta'},`Číslo osvedčenia: ${ex.id} · Overovací kód: ${ex.sig} · Zariadenie: ${ex.dev}`):null,
+   el('div',{class:'meta'},`Vytvorené: ${R.d} · Kontrolný kód listu: ${R.kod}`)))}
+ draw()}
+async function savePNG(){const R=resultsData();try{await document.fonts.ready}catch(e){}
+ const W=1200,rowH=54,H=490+R.rows.length*rowH;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffdf5');g.addColorStop(1,'#f3ead2');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#c9a24a';x.lineWidth=3;x.strokeRect(20,20,W-40,H-40);
+ x.fillStyle='#8a6a1a';x.font='700 18px "JetBrains Mono"';x.fillText('TMA NAD MESTOM · VÝSLEDKOVÝ LIST',60,80);
+ x.fillStyle='#6d28d9';x.font='800 44px Unbounded';x.fillText(S.student.meno||'— bez mena —',60,145);
+ x.fillStyle='#1b1640';x.font='600 24px Manrope';x.fillText(`Trieda: ${S.student.trieda||'—'}   ·   Úroveň: ${LV[R.L].n}`,60,190);
+ let y=250;x.font='700 15px "JetBrains Mono"';x.fillStyle='#8a6a1a';x.fillText('ZASTÁVKA',60,y);x.fillText('POSTUP',760,y);x.fillText('KVÍZ',1000,y);y+=16;
+ R.rows.forEach(r=>{x.strokeStyle='#e5dfcc';x.lineWidth=1;x.beginPath();x.moveTo(60,y);x.lineTo(W-60,y);x.stroke();y+=36;
+  x.fillStyle='#1b1640';x.font='600 23px Manrope';x.fillText(`0${r.no} ${r.name}`,60,y);x.fillStyle=r.done?'#15803d':'#1b1640';x.fillText(r.done?'✓ hotovo':`${r.parts}/${r.all}`,760,y);x.fillStyle='#1b1640';x.fillText(r.quiz!=null?`${r.quiz}/3`:'–',1000,y);y+=rowH-36});
+ y+=40;x.fillStyle='#1b1640';x.font='700 24px Manrope';const ex=R.ex;x.fillText(ex?`Majstrovská skúška: ${ex.tot} z ${ex.n} (${ex.pct} %) · ${ex.pct>=75?CERT[R.L]:'potvrdenie o absolvovaní'}`:'Majstrovská skúška: zatiaľ neabsolvovaná',60,y);
+ x.fillStyle='#6b5434';x.font='500 17px "JetBrains Mono"';if(ex&&ex.id){y+=40;x.fillText(`Číslo osvedčenia: ${ex.id}   ·   Overovací kód: ${ex.sig}`,60,y);y+=28;x.fillText(`Zariadenie: ${ex.dev}`,60,y)}
+ y+=36;x.fillText(`Vytvorené: ${R.d}   ·   Kontrolný kód listu: ${R.kod}   ·   www.zavretaskola.sk`,60,y);
+ const nm=(S.student.meno||'ziak').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ c.toBlob(b=>{const u=URL.createObjectURL(b);const l=el('a',{href:u,download:`tma-nad-mestom-${nm||'ziak'}.png`});document.body.append(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1000)},'image/png')}
+/* celá obrazovka */
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function goFull(){const d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen();return}
+ if(document.fullscreenEnabled&&d.requestFullscreen){d.requestFullscreen().catch(()=>window.open(location.href,'_blank'))}else window.open(location.href,'_blank')}
+
+/* ===== JEDINEČNÉ ČÍSLO OSVEDČENIA A OVERENIE (bez IP adresy a polohy) ===== */
+const B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function rid(n){const a=new Uint8Array(n);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256|0);return[...a].map(x=>B32[x%32]).join('')}
+function devId(){if(!S.dev||!/^[0-9A-Z]{4}$/.test(S.dev)){S.dev=rid(4);save()}return S.dev}
+function deviceInfo(){const u=navigator.userAgent;
+ const os=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad|iPod/.test(u)?'iOS':/CrOS/.test(u)?'ChromeOS':/Mac OS X/.test(u)?'macOS':/Linux/.test(u)?'Linux':'iné OS';
+ const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung Internet':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'prehliadač';
+ return `${os} · ${br} · ${screen.width}×${screen.height}`}
+const LCODE={svetluska:'S',ucen:'U',majster:'M'},LBACK={S:'svetluska',U:'ucen',M:'majster'};
+function makeCertId(L,d){const yy=String(d.getFullYear()).slice(2),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return `TNM-${LCODE[L]}${yy}${mm}${dd}-${devId()}-${rid(4)}`}
+const normName=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function signCert(meno,tot,n,id){const c=code('TmaNadMestom·ZavretaSkola·2026|'+normName(meno)+'|'+tot+'|'+n+'|'+String(id).toUpperCase().trim());return c.slice(0,3)+'-'+c.slice(3)}
+function parseCertId(id){const m=/^TNM-([SUM])(\d{2})(\d{2})(\d{2})-([0-9A-Z]{4})-([0-9A-Z]{4})$/.exec(String(id).toUpperCase().trim());if(!m)return null;return{L:LBACK[m[1]],date:`${+m[4]}. ${+m[3]}. 20${m[2]}`,dev:m[5],att:m[6]}}
+/* overenie pre učiteľa */
+function verifyBox(){const w=el('div',{class:'stud',style:'grid-template-columns:1fr 1fr'});
+ const fId=el('input',{placeholder:'Číslo osvedčenia (TNM-…)','aria-label':'Číslo osvedčenia'}),fN=el('input',{placeholder:'Meno a priezvisko','aria-label':'Meno a priezvisko žiaka'}),fT=el('input',{placeholder:'Body (napr. 10)','aria-label':'Body',inputmode:'numeric'}),fK=el('input',{placeholder:'Overovací kód (napr. 1AB-C2D)','aria-label':'Overovací kód'});
+ w.append(fId,fN,fT,fK);const out=el('div',{class:'fb',role:'status'});
+ const btn=el('button',{class:'btn sm',onclick:()=>{const p=parseCertId(fId.value);if(!p){showFb(out,'err','✘ Číslo osvedčenia nemá správny tvar (TNM-U261215-XXXX-XXXX).');return}
+  const ok=signCert(fN.value,parseInt(fT.value,10),12,fId.value).replace('-','')===fK.value.toUpperCase().replace(/[^0-9A-Z]/g,'');
+  showFb(out,ok?'ok':'err',ok?`✔ Osvedčenie je pravé. Úroveň ${LV[p.L].n}, skúška ${p.date}, zariadenie ${p.dev}.`:'✘ Údaje nesedia. Osvedčenie mohlo byť upravené alebo je preklep v mene, bodoch či kóde.')}},'Overiť osvedčenie');
+ return el('details',{},el('summary',{},'Overenie osvedčenia (pre učiteľa)'),el('p',{},'Každý pokus o skúšku dostane jedinečné číslo osvedčenia. Obsahuje úroveň, dátum, kód zariadenia a náhodnú časť. Overovací kód je vypočítaný z čísla osvedčenia, mena a bodov. Ak žiak prepíše meno alebo body na cudzom osvedčení, kód nebude sedieť. Ak majú dvaja žiaci rovnaký kód zariadenia (prostredná časť čísla), robili skúšku na tom istom zariadení v tom istom prehliadači. Každý pokus má aj iný náhodný výber otázok.'),w,el('div',{class:'row',style:'margin-top:10px'},btn),out,
+  el('p',{class:'note'},'Appka nezisťuje IP adresu ani polohu žiaka – sú to osobné údaje a na odhalenie kopírovania nie sú potrebné.'))}
+
+/* ===== VÝKON: statická žiara sa kreslí raz, animácie bežia v samostatnej ľahkej vrstve ===== */
+const LITE=()=>document.body.classList.contains('lite');
+/* Rozdelí SVG na statický základ (so žiarou) a animovanú vrstvu (bez filtrov, vlastná kompozičná vrstva).
+   - .flow (tečúci prúd, siločiary) a <animate> → do animovanej vrstvy bez filtrov
+   - .spin → celá vrstva sa otáča ako celok (kompozítor, žiadne prekresľovanie)
+   - .tw (blikanie) → zruší sa, ostane statické */
+function splitAnim(svgStr,opt={}){
+ if(svgStr.indexOf('<svg')<0)return svgStr;
+ const tpl=document.createElement('template');tpl.innerHTML=svgStr.trim();const root=tpl.content.querySelector('svg');if(!root)return svgStr;
+ root.querySelectorAll('.tw').forEach(e=>e.classList.remove('tw'));
+ const anim=[...root.querySelectorAll('.flow,.spin')];root.querySelectorAll('animate').forEach(a=>anim.push(a.parentElement));
+ if(!anim.length)return root.outerHTML;
+ const spin=anim.some(a=>a.classList&&a.classList.contains('spin'));
+ // označ animované prvky, aby sme ich našli v oboch kópiách
+ anim.forEach((e,i)=>e.setAttribute('data-an',i));
+ const base=root.cloneNode(true),over=root.cloneNode(true);
+ base.querySelectorAll('[data-an]').forEach(e=>e.remove());
+ const keep=new Set();over.querySelectorAll('[data-an]').forEach(e=>{e.querySelectorAll('*').forEach(d=>keep.add(d));let p=e;while(p&&p!==over){keep.add(p);p=p.parentElement}});
+ [...over.querySelectorAll('*')].reverse().forEach(e=>{if(!keep.has(e)&&e.tagName.toLowerCase()!=='defs'&&!e.closest('defs'))e.remove()});
+ if(!spin)over.querySelectorAll('[filter]').forEach(e=>e.removeAttribute('filter'));
+ over.querySelectorAll('.spin').forEach(e=>e.classList.remove('spin'));
+ [base,over].forEach(s=>s.querySelectorAll('[data-an]').forEach(e=>e.removeAttribute('data-an')));
+ over.setAttribute('aria-hidden','true');over.removeAttribute('role');over.setAttribute('class',(spin?'spinlayer ':'')+'alayer');
+ return `<div class="aw">${base.outerHTML}${over.outerHTML}</div>`}
+const _holo=holo;holo=function(tag,inner){return _holo(tag,splitAnim(inner))};
+const _sepia=sepiaPhoto;sepiaPhoto=function(inner,cap){const h=_sepia(inner,cap);const a=h.indexOf('<svg'),b=h.lastIndexOf('</svg>')+6;return h.slice(0,a)+splitAnim(h.slice(a,b))+h.slice(b)};
+Object.keys(TILE).forEach(k=>{const f=TILE[k];TILE[k]=()=>splitAnim(f())});
+Object.keys(AV).forEach(k=>{AV[k]=AV[k].replace(/ class="tw"/g,'')});
+/* Nočné mesto: celé sa vykreslí raz ako obrázok, sneh a záblesk sú ľahké vrstvy navrchu */
+const _city=citySVG;let cityCache={key:null,url:null};
+citySVG=function(){
+ const key=Object.keys(DONE()).sort().join(',');
+ if(cityCache.key!==key){let s=_city();
+  s=s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('<defs>','<defs>'+$('#gdefs').innerHTML);
+  s=s.replace(/<g class="snow"[\s\S]*?<\/g>/,'').replace('class="flashsky"','class="flashsky" opacity="0"').replace('class="bolt"','class="bolt" opacity="0"');
+  if(cityCache.url)URL.revokeObjectURL(cityCache.url);cityCache={key,url:URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))}}
+ const storm=!DONE()[6];
+ setTimeout(startSnow,0);
+ return `<img class="cityimg" src="${cityCache.url}" alt="Nočné mesto, ${Object.keys(DONE()).length} zo 6 štvrtí svieti">${storm?'<div class="hflash" aria-hidden="true"></div>':''}<canvas class="snowc" aria-hidden="true"></canvas>`};
+let snowRun=0;
+function startSnow(){const c=$('.snowc');if(!c)return;const id=++snowRun;const ctx=c.getContext('2d');let W=0,H=0,fl=[];const dpr=Math.min(2,window.devicePixelRatio||1);
+ const size=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(90,W/16));fl=Array.from({length:n},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,r:z<.6?1+Math.random()*1.2:z<.9?2+Math.random()*1.5:3.5+Math.random()*2.5,v:z<.6?18:z<.9?32:55,a:z<.9?.45+Math.random()*.4:.22,w:Math.random()*6.28}})};
+ size();let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(c);window.addEventListener('resize',size);
+ let last=performance.now();
+ const tick=t=>{if(id!==snowRun||!c.isConnected){io.disconnect();window.removeEventListener('resize',size);return}
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(vis&&!document.hidden&&!LITE()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';
+   for(const f of fl){f.y+=f.v*dt;f.w+=dt;f.x+=Math.sin(f.w)*f.v*.15*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}}
+  else if(LITE())ctx.clearRect(0,0,W,H);
+  requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+/* Úsporný režim pre slabšie počítače */
+function setLite(on){S.lite=!!on;save();document.body.classList.toggle('lite',!!on)}
 
 /* ===== štart ===== */
 $('#bGl').innerHTML=ICON.book;$('#bGl').onclick=e=>{e.stopPropagation();openSheet()};
 const sndI=()=>{$('#bSnd').innerHTML=S.snd?ICON.snd:ICON.mute};sndI();$('#bSnd').onclick=()=>{S.snd=!S.snd;save();sndI()};
 $('#logo').onclick=home;$('#logo').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}};
+$('#bFs').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';$('#bFs').onclick=goFull;
+if(S.lite==null&&((navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2))S.lite=true;
 setLevel(S.level);home();
 </script>
 </body>
